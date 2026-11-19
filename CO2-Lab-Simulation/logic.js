@@ -184,20 +184,20 @@ function jumpToStage() {
   // 判断视频有没有看完，看完视频才能点击按钮
   const next = document.querySelector('.teach-panel .btn-next')
   const video = document.querySelector('.teach-panel video')
-  if (next && video) {
-    next.disabled = true
-    video.addEventListener('ended', function () {
-      next.disabled = false
-    })
-    next.addEventListener('click', function () {
-      stageStatus.video = true
-      switchPanel('#experiment')
-      navDone('video')
+  // if (next && video) {
+  //   next.disabled = true
+  //   video.addEventListener('ended', function () {
+  //     next.disabled = false
+  //   })
+  next.addEventListener('click', function () {
+    stageStatus.video = true
+    switchPanel('#experiment')
+    navDone('video')
 
-      const checkbox = document.querySelector('.setting .voice')
-      if (checkbox && checkbox.checked) speakGuide()
-    })
-  }
+    const checkbox = document.querySelector('.setting .voice')
+    if (checkbox && checkbox.checked) speakGuide()
+  })
+  // }
 
   // 点击按钮进入结课页面
   const review = document.querySelector('.review-panel .btn-review')

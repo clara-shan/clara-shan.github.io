@@ -93,6 +93,7 @@ scene.add(desk)
 const gridHelper = new THREE.GridHelper(18, 18, 0x409eff, 0x2a3140)
 gridHelper.position.y = -1.99  // 相对于桌子顶面抬高0.01避免重叠闪
 scene.add(gridHelper)
+gridHelper.visible = false
 
 // 锥形瓶
 const flaskGroup = new THREE.Group()
@@ -487,7 +488,7 @@ function findInteractableParent(obj) {
 }
 
 // 监听鼠标
-window.addEventListener('mousemove', e => {
+window.addEventListener('pointermove', e => {
   // 鼠标不是放在仪器上就不显示
   if (e.target.closest('header') || e.target.closest('.teach-panel') || e.target.closest('.experiment-panel') || e.target.closest('.setting')) {
     tooltip.style.display = 'none'
