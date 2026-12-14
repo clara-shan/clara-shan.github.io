@@ -408,6 +408,37 @@ function triggerConfetti() {
   }
 }
 
+// 移动端汉堡菜单交互
+const mobileMenu = document.querySelector('header .mobilemenu-btn')
+const menu = document.querySelector('main .menu')
+mobileMenu.addEventListener('click', () => {
+  menu.classList.toggle('open')
+  mobileMenu.classList.toggle('open')
+})
+
+// 点击菜单文字跳转到对应页面
+document.querySelectorAll('main .menu a').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault()
+    const targetId = link.getAttribute('href')
+    const targetEl = document.querySelector(targetId)
+    menu.classList.remove('open')
+    mobileMenu.classList.remove('open')
+    if (targetEl) {
+      if (targetId === '#over') {
+        stageStatus.review = true
+        if (mustDo().length !== 0) return
+        finishScore()
+        switchPanel('#over')
+        navDone('review')
+        triggerConfetti()
+      }
+      targetEl.style.display = 'block'
+      targetEl.scrollIntoView({ behavior: 'smooth' })
+    }
+  })
+})
+
 window.onload = function () {
   jumpToStage()
   showQuestion(currentQuiz)
@@ -419,4 +450,3 @@ window.onload = function () {
     })
   }
 }
-

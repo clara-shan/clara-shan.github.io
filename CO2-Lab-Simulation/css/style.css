@@ -1,16 +1,3 @@
-body {
-  background-color: #13151f;
-}
-
-button {
-  background: linear-gradient(to right, #00d4ff, #8b5cf6);
-  color: #fff;
-  text-shadow:
-    0 0 1px #c7e9f7,
-    0 0 1px #c7e9f7;
-  font-size: 16px;
-}
-
 body,
 header,
 main {
@@ -171,10 +158,82 @@ header .btn-setting:hover {
   transform: translateY(-2px);
 }
 
+header .mobilemenu-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 20px;
+  height: 30px;
+  gap: 5px;
+  background: none;
+  display: none;
+}
+
+header .menu-line {
+  transition: all .5s;
+  width: 100%;
+  height: 2px;
+  background-color: #fff;
+  border-radius: 10px;
+}
+
+header .mobilemenu-btn.open .menu-line:first-child {
+  transform: translateY(7px) rotate(45deg);
+  background-color: #00d4ff;
+}
+
+header .mobilemenu-btn.open .menu-line:nth-child(2) {
+  opacity: 0;
+}
+
+header .mobilemenu-btn.open .menu-line:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+  background-color: #00d4ff;
+}
+
 /* main区域 */
 main {
   position: relative;
   height: calc(100vh - 70px);
+}
+
+/* 菜单 */
+.menu {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%);
+  width: 100%;
+  /* background-color: #00d4ff; */
+  text-align: center;
+  z-index: 100;
+  display: none;
+}
+
+.menu ul {
+  border: 1px solid #3a3b42;
+  border-radius: 30px;
+  box-shadow: inset 3px 0 3px rgba(80, 79, 79, 0.2),
+    /* 左边缘 → 向右的内阴影 */
+    inset -3px 0 3px rgba(80, 79, 79, 0.2),
+    /* 右边缘 → 向左的内阴影 */
+    inset 0 3px 3px rgba(80, 79, 79, 0.2),
+    /* 上边缘 → 向下的内阴影 */
+    inset 0 -3px 3px rgba(80, 79, 79, 0.2);
+  background-color: #13151f;
+}
+
+.menu a {
+  display: block;
+  width: 100%;
+  height: 50px;
+  line-height: 50px;
+  /* background-color: #08b352; */
+  color: #fff;
+}
+
+.menu li:last-child a {
+  color: #00d4ff;
 }
 
 /* 设置 */
@@ -248,10 +307,16 @@ main {
   overflow: hidden;
 }
 
-.teach-panel video {
+/* .teach-panel video {
   width: 100%;
   height: 100%;
   object-fit: cover;
+} */
+
+.teach-panel iframe {
+  width: 100%;
+  height: 480px;
+  border-radius: 6px;
 }
 
 .teach-panel button {
@@ -289,7 +354,7 @@ main {
 .experiment-panel .step-panel {
   gap: 12px;
   width: 300px;
-  /* height: 220px; */
+  height: 200px;
   /* background-color: pink; */
 }
 
@@ -327,6 +392,7 @@ h2 {
 .experiment-panel .monitor-panel {
   gap: 12px;
   width: 300px;
+  height: 250px;
 }
 
 .experiment-panel .monitor-panel h3 {
@@ -518,7 +584,7 @@ h2 {
   border-radius: 10px;
   text-align: center;
   background-color: rgba(245, 108, 108, 0.92);
-  z-index: 99;
+  z-index: 100;
 }
 
 .toast-msg p:first-child {
@@ -529,4 +595,125 @@ h2 {
 .toast-msg p:last-child {
   font-size: 14px;
   font-weight: 700;
+}
+
+/* ========= 平板&手机适配 992px及以下 ========= */
+@media screen and (max-width: 992px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  /* header头部改造 */
+  header {
+    height: auto;
+    padding: 5px 22px;
+    border-radius: 20px;
+  }
+
+  /* 汉堡按钮显示 */
+  header .mobilemenu-btn {
+    display: flex;
+  }
+
+  /* 默认导航隐藏 */
+  header nav,
+  .btn-setting {
+    display: none;
+  }
+
+  header ul {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  header li a {
+    width: 100%;
+    margin: 0;
+    height: 40px;
+    line-height: 40px;
+  }
+
+  header .btn-setting {
+    width: 64px;
+    height: 36px;
+  }
+
+  /* main */
+  main {
+    height: auto;
+    min-height: calc(100vh - 110px);
+    padding: 0 8px;
+  }
+
+  /* JS添加open类后显示菜单 */
+  .menu.open {
+    display: block;
+  }
+
+  /* 所有弹窗面板：取消绝对居中定位，改成流式布局 */
+  .teach-panel,
+  .test-panel,
+  .review-panel,
+  .over-panel {
+    position: static;
+    transform: none;
+    width: 100%;
+  }
+
+  /* 设置弹窗保持悬浮居中 */
+  .setting {
+    position: fixed;
+    width: 92%;
+    max-width: 320px;
+    height: auto;
+  }
+
+  /* toast警告弹窗 */
+  .toast-msg {
+    position: fixed;
+    width: 92%;
+    max-width: 500px;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* 视频容器 16:9自适应 */
+  .teach-panel .video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .teach-panel iframe {
+    width: 100%;
+    height: 100%;
+  }
+
+  .teach-panel button,
+  .over-panel button {
+    width: 100%;
+  }
+
+  /* 仿真实验：左右两栏改为上下堆叠 */
+  .experiment-panel {
+    flex-direction: column;
+    gap: 12px;
+    height: calc(100vh - 70px);
+    justify-content: space-between;
+  }
+
+  .experiment-panel .panel {
+    width: 100%;
+    margin: 8px 0;
+  }
+
+  /* 结课成绩盒子 */
+  .over-panel .result {
+    width: 100%;
+  }
+
+  .over-panel .score {
+    font-size: 36px;
+  }
 }

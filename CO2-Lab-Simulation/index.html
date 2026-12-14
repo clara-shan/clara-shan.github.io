@@ -28,12 +28,31 @@
         <li><a href="#over">5. 结课庆祝</a></li>
       </ul>
     </nav>
-    <button class="btn-setting active">设置</button>
+    <button class="btn-setting">设置</button>
+    <button class="mobilemenu-btn">
+      <div class="menu-line"></div>
+      <div class="menu-line"></div>
+      <div class="menu-line"></div>
+    </button>
   </header>
   <!-- 页面主体 -->
   <main>
+    <!-- 菜单 -->
+    <section class="menu">
+      <nav>
+        <ul>
+          <li><a href="#video" class="active">视频教学</a></li>
+          <li><a href="#experiment">3D仿真实验</a></li>
+          <li><a href="#test">知识小测验</a></li>
+          <li><a href="#review">知识回顾</a></li>
+          <li><a href="#over">结课庆祝</a></li>
+          <li><a href="#setting">设置</a></li>
+        </ul>
+      </nav>
+    </section>
+
     <!-- 设置 -->
-    <section class="setting" style="display: none;">
+    <section class="setting" id="setting" style="display: none;">
       <div class="header">
         <h2>系统设置</h2>
         <span>X</span>
@@ -49,9 +68,8 @@
       <figure>
         <figcaption>请认真观看实验微课，学习气体发生装置装配规范与操作要领。</figcaption>
         <div class="video">
-          <iframe src="https://player.bilibili.com/player.html?bvid=BV1X5411P7t&high_quality=1&autoplay=0&danmaku=0"
-            scrolling="no" frameborder="no" framespacing="0" allowfullscreen="true"
-            style="width:100%;height:480px;border-radius:6px;">
+          <iframe src="https://player.bilibili.com/player.html?bvid=BV1LK4y1o7R7&autoplay=0&danmaku=0" scrolling="no"
+            frameborder="no" framespacing="0" allowfullscreen="true">
           </iframe>
         </div>
       </figure>
