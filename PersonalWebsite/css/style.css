@@ -571,132 +571,242 @@ footer span {
   font-size: 10px;
 }
 
+/* 小笔记本 / 平板横屏：1239及以下 */
 @media (max-width: 1239px) {
   .wrapper {
     width: 96%;
   }
 
-  .skills ul {
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
+  /* banner首屏改为上下堆叠 */
+  .banner {
+    height: auto;
+    padding: 60px 0;
+  }
+
+  .banner .wrapper {
+    flex-direction: column;
+    height: auto;
+    gap: 40px;
+  }
+
+  .banner .left,
+  .banner .right {
+    width: 100%;
+    height: auto;
+  }
+
+  .banner .left .info {
+    width: 100%;
+  }
+
+  /* skills技能区域，两列布局，去掉固定高度 */
+  .skills {
+    height: auto;
   }
 
   .skills li {
-    width: 220px;
+    height: auto;
+    margin-bottom: 12px;
+    margin: 8px 0;
   }
 
-  .programm li .right {
-    width: 55%;
+  .skills li .level {
+    margin: 0 60px;
   }
 
-  .programm li .left {
-    width: 38%;
+  /* project项目卡片，两列自适应 */
+  .project {
+    height: auto;
+  }
+
+  .project li {
+    width: calc(50% - 15px);
+  }
+
+  /* design设计模块 */
+  .another {
+    height: auto;
+    padding-bottom: 40px;
+  }
+
+  .another .poster {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .another .txt {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  /* connect联系区域改为上下布局 */
+  .connect {
+    height: auto;
+  }
+
+  .connect .wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+    height: auto;
+  }
+
+  .connect .right {
+    width: 100%;
+    margin-left: 0;
   }
 }
 
+/* 平板竖屏 991px及以下 */
+@media (max-width: 991px) {
+
+  /* 项目卡片改为单列 */
+  .project li {
+    width: 100%;
+  }
+
+  .skills li {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skills li h3 {
+    width: 100%;
+    margin-bottom: 6px;
+  }
+
+  .skills li .level {
+    margin: 0 20px 0 0;
+  }
+}
+
+/* 手机端 767px及以下 */
 @media (max-width: 767px) {
   .wrapper {
     width: 94%;
   }
 
-  header .wrapper {
-    flex-direction: column;
-    justify-content: center;
-    gap: 4px;
-  }
-
+  /* 导航头部自适应 */
   header {
     height: auto;
-    padding: 8px 0;
+    padding: 12px 0;
+  }
+
+  header .wrapper {
+    flex-direction: column;
+    gap: 10px;
+    height: auto;
+  }
+
+  header ul {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   header li {
-    margin: 0 12px;
+    margin: 0 8px;
   }
 
-  .banner {
-    height: 320px;
-  }
-
-  .banner .txt h2 {
-    font-size: 24px;
-  }
-
-  .banner .btn a {
-    width: 80px;
+  header .send-msg {
+    width: 90px;
     height: 34px;
     line-height: 34px;
-    font-size: 14px;
   }
 
-  .skills ul {
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
+  /* banner首屏 */
+  .banner .left h2 {
+    font-size: 42px;
   }
 
+  .banner .code-card pre {
+    font-size: 12px;
+  }
+
+  /* skills */
   .skills li {
-    width: 90%;
-    height: auto;
+    padding: 14px;
   }
 
-  .skills {
-    height: auto;
-    padding-bottom: 30px;
-  }
-
-  .programm li {
-    flex-direction: column;
-    height: auto;
-    padding: 16px;
-  }
-
-  .programm li .left,
-  .programm li .right {
-    width: 100%;
-  }
-
-  .programm li .left {
-    height: 160px;
-    margin-bottom: 12px;
-  }
-
-  .programm .wrapper {
-    height: auto;
-    padding: 20px;
-  }
-
-  .another {
-    height: auto;
-    padding-bottom: 30px;
-  }
-
-  .another .case {
-    flex-direction: column;
-    align-items: center;
-  }
-
+  /* 3D海报缩小 */
   .another .picture {
-    width: 220px;
-    height: 220px;
+    width: 240px;
+    height: 240px;
   }
 
   .another img:first-child {
-    transform: translateZ(110px);
+    transform: translateZ(120px);
   }
 
   .another img:last-child {
-    transform: rotateX(90deg) translateZ(110px);
+    transform: rotateX(90deg) translateZ(120px);
   }
 
-  .another .txt {
-    width: 94%;
-    margin-top: 30px;
+  /* 触屏点击翻面补充 */
+  .another .picture:active {
+    transform: rotateX(-90deg);
   }
 
-  .connect {
+  .picture:active~.txt .text-default {
+    display: none;
+  }
+
+  .picture:active~.txt .text-hover {
+    display: block;
+  }
+
+  /* 联系模块 */
+  .connect .left h2 {
+    font-size: 32px;
+  }
+
+  .connect .right li {
+    flex-wrap: wrap;
     height: auto;
-    padding: 20px 0;
+    padding: 12px 0;
+    gap: 8px;
+  }
+
+  .connect .right .v {
+    width: 100%;
+    text-align: left;
+  }
+
+  /* 项目卡片图片容器高度降低 */
+  .project li .top {
+    height: 180px;
+  }
+
+  .project .bottom p {
+    height: auto;
+  }
+
+  /* 模块标题字号 */
+  .common h2 {
+    font-size: 26px;
+  }
+}
+
+/* 小屏手机 479px */
+@media (max-width: 479px) {
+  .banner .left h2 {
+    font-size: 32px;
+  }
+
+  .banner .left .info-list {
+    flex-wrap: wrap;
+  }
+
+  .another .picture {
+    width: 200px;
+    height: 200px;
+  }
+
+  .another img:first-child {
+    transform: translateZ(100px);
+  }
+
+  .another img:last-child {
+    transform: rotateX(90deg) translateZ(100px);
   }
 }
