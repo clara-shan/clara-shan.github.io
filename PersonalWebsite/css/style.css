@@ -1,10 +1,6 @@
 .wrapper {
-  width: 1240px;
+  width: 1200px;
   margin: 0 auto;
-}
-
-body {
-  background-color: #ededed;
 }
 
 /* 导航 */
@@ -12,10 +8,13 @@ header {
   position: sticky;
   top: 0;
   left: 0;
-  height: 50px;
-  background-color: #fff;
+  height: 70px;
   margin-bottom: 30px;
-  box-shadow: 4px 3px 10px #afafaf;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgb(229, 174, 183, 0.3);
+  /* box-shadow: 4px 3px 10px rgb(229, 174, 183); */
   z-index: 999;
 }
 
@@ -26,7 +25,7 @@ header .wrapper {
   align-items: center;
 }
 
-header .wrapper .left h1 {
+header h1 a {
   font-size: 22px;
   font-weight: 700;
 }
@@ -39,51 +38,111 @@ header li {
   margin-left: 40px;
 }
 
+header li a {
+  color: rgba(255, 255, 255, 0.7)
+}
+
 header li .active {
   color: rgb(229, 174, 183);
   border-bottom: 2px rgb(229, 174, 183) solid;
 }
 
 header li a:hover {
-  color: rgb(229, 174, 183);
+  color: #fff;
   border-bottom: 2px rgb(229, 174, 183) solid;
 }
 
-/* banner */
+header .send-msg {
+  width: 100px;
+  height: 40px;
+  border-radius: 50px;
+  color: #000000;
+  text-align: center;
+  line-height: 40px;
+  font-size: 14px;
+  background-color: rgb(229, 174, 183);
+}
+
+/* 首屏 */
 .banner {
-  height: 400px;
-  background: url(../images/banner1.jpg) center/cover;
-  box-shadow: inset 0 0 8px #afafaf;
+  height: 700px;
+  padding: 100px 0;
+  border-bottom: 1px solid rgb(229, 174, 183, 0.3);
 }
 
 .banner .wrapper {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   height: 100%;
-  text-align: center;
   /* background-color: pink; */
 }
 
-.banner .txt h2 {
-  margin-bottom: 20px;
+.banner .left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 600px;
+  height: 100%;
+  font-size: 14px;
+  /* background-color: aqua; */
 }
 
-.banner .txt h3 {
-  margin-bottom: 20px;
+.banner .left .info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 500px;
+  margin-bottom: 70px;
 }
 
-.banner .txt p {
-  margin-bottom: 20px;
+.banner .job-objective {
+  display: flex;
+  align-items: center;
 }
 
-.banner .btn a {
+.banner .left .line {
+  display: block;
+  width: 50px;
+  height: 1px;
+  margin-right: 5px;
+  background-color: #fff;
+}
+
+.banner .left i {
+  margin-left: 5px;
+  color: rgb(229, 174, 183);
+}
+
+.banner .left h2 {
+  font-size: 90px;
+  font-weight: 700;
+}
+
+.banner .left .role {
+  font-size: 18px;
+}
+
+.banner .left .desc {
+  margin: 20px 0;
+}
+
+.banner .left .btn a {
   display: inline-block;
   width: 100px;
   height: 40px;
+  border-radius: 50px;
   line-height: 40px;
   border: 1px solid #333;
-  border-radius: 5px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.banner .left .programm {
+  background-image: radial-gradient(50px at 20px 10px,
+      rgb(207, 133, 145) 20%,
+      rgb(229, 174, 183) 80%);
+  border: 0;
 }
 
 .banner .btn .github {
@@ -91,26 +150,129 @@ header li a:hover {
 }
 
 .banner a:hover {
-  background-image: radial-gradient(50px at 20px 10px,
-      #fff 20%,
-      #ededed 80%);
-  border: 0;
-  box-shadow: 0 0 10px #afafaf;
+  box-shadow: 0 0 10px rgb(229, 174, 183);
 }
+
+.banner .left .info-list {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.banner .left .k {
+  margin-bottom: 5px;
+}
+
+.banner .right {
+  width: 600px;
+  height: 100%;
+  padding: 50px;
+  /* background-color: aqua; */
+}
+
+.banner .right .code-card {
+  position: relative;
+  width: 100%;
+  background: #1e1e1e;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.banner .right .code-card__header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 14px;
+  background: #323233;
+}
+
+.banner .right .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.banner .right .dot.red {
+  background: #ff5f57;
+}
+
+.banner .right .dot.yellow {
+  background: #ffbd2e;
+}
+
+.banner .right .dot.green {
+  background: #28ca42;
+}
+
+.banner .right .code-card__header .title {
+  color: #ccc;
+  margin-left: 12px;
+  font-size: 14px;
+}
+
+.banner .right .code-card pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  color: #d4d4d4;
+  font-size: 14px;
+}
+
+/* one dark 配色 */
+.banner .right .comment {
+  color: #6a9955;
+}
+
+.banner .right .keyword {
+  color: #c586c0;
+}
+
+.banner .right .func {
+  color: #dcdcaa;
+}
+
+.banner .right .param {
+  color: #9cdcfe;
+}
+
+.banner .right .var {
+  color: #4fc1ff;
+}
+
+.banner .right .num {
+  color: #b5cea8;
+}
+
+.banner .right .this {
+  color: #569cd6;
+}
+
+.banner .right .code-card .tag {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  color: #a5e956;
+  font-size: 12px;
+  border: 1px solid #a5e956;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
 
 /* 专业技能 */
 .skills {
-  height: 400px;
+  height: 700px;
+  background-color: #4fc1ff;
 }
 
-.common {
+/* .common {
   height: 100%;
   margin-top: 30px;
   padding: 66px 0;
   background-color: #fff;
   box-shadow: inset 0 0 10px #afafaf;
   border-radius: 5px;
-}
+} */
 
 .skills .content {
   height: 100%;

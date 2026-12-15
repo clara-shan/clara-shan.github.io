@@ -4,46 +4,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>单婉晴 · 个人网站</title>
+  <title>单婉晴 · 前端开发实习生</title>
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/style.css">
 </head>
 
 <body>
   <!-- 导航 -->
-  <header id="nav">
+  <header>
     <div class="wrapper">
-      <div class="left">
-        <h1>个人网站</h1>
-      </div>
-      <div class="right">
-        <ul>
-          <li><a href="#home" class="active">主页</a></li>
-          <li><a href="#project">项目</a></li>
-          <li><a href="#other">其他</a></li>
-          <li><a href="#contect">联系</a></li>
-        </ul>
-      </div>
+      <h1><a href="#home">单婉晴</a></h1>
+      <ul>
+        <li><a href="#skill">技能</a></li>
+        <li><a href="#project">项目</a></li>
+        <li><a href="#other">设计</a></li>
+        <li><a href="#contect">联系</a></li>
+      </ul>
+      <a class="send-msg" href="mailto:3580868110@qq.com">期待邀约</a>
     </div>
   </header>
-  <!-- banner -->
+  <!-- 首屏 -->
   <section class="banner" id="home">
     <div class="wrapper">
-      <div class="txt">
-        <h2>单婉晴</h2>
-        <h3>前端开发实习生 | 数字媒体技术专业</h3>
-        <p>擅长CSS布局、原生JavaScript交互，兼具视觉设计能力</p>
-        <div class="btn">
-          <a href="#project" class="programm">查看项目</a>
-          <a href="https://github.com/clara-shan" target="_blank" class="github">Github仓库</a>
+      <div class="left">
+        <div class="info">
+          <div class="job-objective">
+            <span class="line"></span>2027届 · 求职意向<i>前端开发实习生</i>
+          </div>
+          <h2>单婉晴</h2>
+          <div class="role">把版式写成代码，把交互做成手感</div>
+          <p class="school">南京传媒学院 · 数字媒体技术 · GPA 3.7 / 4.0</p>
+          <p class="desc">我喜欢把一个页面从 0 到 1 做出来：用 CSS 把设计稿还原到位，用原生 JS 处理交互与状态，
+            也在用 Three.js 尝试让网页"能转动起来"。做得了视觉，也写得动代码。</p>
+          <div class="btn">
+            <a href="#project" class="programm">查看项目</a>
+            <a href="https://github.com/clara-shan" target="_blank" class="github">Github仓库</a>
+          </div>
+        </div>
+        <hr>
+        <div class="info-list">
+          <div>
+            <div class="k">PROJECTS</div>
+            <div class="v">4 个可演示作品</div>
+          </div>
+          <div>
+            <div class="k">ENGLISH</div>
+            <div class="v">CET-6 · 495</div>
+          </div>
+          <div>
+            <div class="k">STACK</div>
+            <div class="v"> CSS / HTML / 原生 JS / Three.js </div>
+          </div>
+          <div>
+            <div class="k">BASE</div>
+            <div class="v">南京 · 可实习</div>
+          </div>
         </div>
       </div>
-
+      <div class="right">
+        <div class="code-card">
+          <div class="code-card__header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="title">debounce.js</span>
+          </div>
+          <pre><code>
+            <span class="comment">// 防抖：频繁触发时，等待停止后再执行</span>
+            <span class="keyword">function</span> <span class="func">debounce</span>(<span class="param">fn, t</span> = <span class="num">200</span>) {
+            <span class="keyword">let</span> <span class="var">timer</span> = <span class="keyword">null</span>
+            <span class="keyword">return</span> <span class="keyword">function</span> (...<span class="param">args</span>) {
+            clearTimeout(<span class="var">timer</span>)
+            <span class="var">timer</span> = setTimeout(() => {
+            <span class="var">fn</span>.apply(<span class="this">this</span>, <span class="param">args</span>)
+    }, <span class="var">t</span>)
+  }
+}
+        </code></pre>
+          <span class="tag">NO FRAMEWORK</span>
+        </div>
+      </div>
     </div>
   </section>
   <!-- 专业技能 -->
-  <section class="skills" id="profensional-skills">
-    <div class="wrapper common">
+  <section class="skills wrapper" id="skill">
+    <div class=" common">
       <h2>专业技能</h2>
       <ul>
         <li>
@@ -136,32 +181,7 @@
       <p>本网站使用 HTML / CSS / Flex 静态手写搭建</p>
     </div>
   </footer>
-
-  <script>
-    const nav = document.querySelectorAll('header .right a')
-    for (let i = 0; i < nav.length; i++) {
-      nav[i].addEventListener('click', function () {
-        document.querySelector('header .right .active').classList.remove('active')
-        this.classList.add('active')
-      })
-    }
-
-    const h3 = document.querySelector('.another .txt h3')
-    const p1 = document.querySelector('.another .txt p:nth-child(2)')
-    const p2 = document.querySelector('.another .txt p:nth-child(3)')
-    const picture = document.querySelector('.another .picture')
-    picture.addEventListener('mouseenter', function () {
-      h3.innerHTML = '作品名称：《春日绮梦》'
-      p1.innerHTML = '工具：Photoshop'
-      p2.innerHTML = '设计说明：清新治愈系拼贴插画，融合海棠实景、手绘蝴蝶与装饰字体，柔和浅绿底色营造春日温柔氛围，练习图像合成、蒙版调色与装饰性文字设计。'
-    })
-    picture.addEventListener('mouseleave', function () {
-      h3.innerHTML = '作品名称：《守护蔚蓝，共赴安澜》'
-      p1.innerHTML = '工具：Photoshop'
-      p2.innerHTML = '设计说明：以深海涡旋、鲸鱼视觉元素传递海洋生态保护主题，采用分层等高线线条营造深海纵深感，英文文案围绕海洋安全、可持续共生展开，属于环保公益类平面海报'
-    })
-  </script>
-
 </body>
+<script src="./logic.js"></script>
 
 </html>
